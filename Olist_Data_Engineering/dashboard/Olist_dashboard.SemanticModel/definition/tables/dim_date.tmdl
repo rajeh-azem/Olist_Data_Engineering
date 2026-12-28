@@ -1,0 +1,116 @@
+table dim_date
+	lineageTag: 8b9f4690-95ba-4759-a750-b10a7b98e55b
+
+	column date_key
+		dataType: string
+		lineageTag: 81148697-8c06-499e-b80e-f01b842f4c56
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: dateTime
+		formatString: yy
+		lineageTag: 20259f20-11e8-4207-b43a-a2083e5855d4
+		summarizeBy: none
+		sourceColumn: Year
+
+		variation Variation
+			isDefault
+			relationship: 76db38c1-d0d2-4809-859c-b979d4312083
+			defaultHierarchy: LocalDateTable_1d334a98-7dbc-4faf-aef2-8253dc2124cc.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Month
+		dataType: dateTime
+		formatString: mmmm yyyy
+		lineageTag: aded7b9e-cc6f-482f-a3e3-63662b5b6fdc
+		summarizeBy: none
+		sourceColumn: Month
+
+		variation Variation
+			isDefault
+			relationship: 2460c9da-f55e-47fa-b343-b7edd77de751
+			defaultHierarchy: LocalDateTable_6efc26b7-43b3-4b27-a345-2b3bff1638ba.'Date Hierarchy'
+
+		changedProperty = SortByColumn
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column month_name
+		dataType: string
+		lineageTag: da62383e-c2a2-4831-925b-33b20ed37a47
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d4f24b2-df12-42b4-a540-3b970c376220
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: adf8457d-6a04-4e5b-a25e-9b67e29a1421
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 35e6d83b-4431-4b0e-8247-a470a8e141e1
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start' =
+			
+			DATE(
+			    VALUE(LEFT(dim_date[date_key], 4)),
+			    VALUE(MID(dim_date[date_key], 5, 2)),
+			    1
+			)
+		formatString: General Date
+		lineageTag: 86d77873-737d-47be-b4c3-feb83d714e24
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: ec983531-02af-460f-8b79-1fbe01a889f2
+			defaultHierarchy: LocalDateTable_bedfe5cf-6196-4894-8433-27ea807b85cd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\msi\OneDrive\Desktop\Olist_Data_Engineering\Data\curated\dim_date.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

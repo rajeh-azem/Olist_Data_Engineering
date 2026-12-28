@@ -1,0 +1,75 @@
+table dim_products
+	lineageTag: 20b1e587-e9d4-4490-9e36-5abbecc246c5
+
+	column product_id
+		dataType: string
+		lineageTag: 5488fef8-9988-467c-ab26-610c61fba4b5
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: 229aa78d-479c-45cd-8d38-987bf3f6f177
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: b9656cfe-0502-42c2-bc87-2975c15dcc36
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: dc626713-fbf5-431f-a231-5dd88bf6395a
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 080696bf-8dfd-4ad9-a77f-53cd2561656f
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 91ad1ed4-5903-496e-abaf-ce864a895ba6
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_volume_cm3
+		dataType: double
+		lineageTag: c7bd14ec-7bf7-4944-b126-73dee4084ebf
+		summarizeBy: none
+		sourceColumn: product_volume_cm3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\msi\OneDrive\Desktop\Olist_Data_Engineering\Data\curated\dim_products.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

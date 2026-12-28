@@ -1,0 +1,82 @@
+table measure
+	lineageTag: 29e26f79-4b5b-4c90-874a-85240d5e116b
+
+	measure 'Average Delivery Days' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        VALUES(fact_sales[order_id]),
+			        CALCULATE(MAX(fact_sales[delivery_days]))
+			    ),
+			    fact_sales[order_status] = "delivered"
+			)
+		lineageTag: 5c8601b6-a76c-4576-9332-2870bc7cbfe3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery Rate' =
+			
+			DIVIDE(
+			    [Late Orders],
+			    CALCULATE(
+			        [Total Delivered Orders],
+			        NOT ISBLANK(fact_sales[delivery_days])
+			    ),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a8e74894-d38b-4ba4-8ea9-05aa0d59caaf
+
+	measure 'Late Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fact_sales[order_id]),
+			    fact_sales[order_status] = "delivered",
+			    fact_sales[delivery_status] = "Late",
+			    NOT ISBLANK(fact_sales[delivery_days])
+			)
+		formatString: 0.00
+		lineageTag: 1b1ff7aa-1947-4614-a2e7-adcbd613628b
+
+	measure 'Total Delivered Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fact_sales[order_id]),
+			    fact_sales[order_status] = "delivered"
+			)
+		formatString: 0
+		lineageTag: 42032525-3a3d-4bfd-ad25-33bd015b9f0e
+
+	measure 'Total Revenue' =
+			
+			CALCULATE(
+			    SUM(fact_sales[price]),
+			    fact_sales[order_status] = "delivered"
+			)
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: 3cc0dfc9-1040-4441-85b0-8ad473f5fa3b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'On Time Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fact_sales[order_id]),
+			    fact_sales[order_status] = "delivered",
+			    fact_sales[delivery_status] = "On Time",
+			    NOT ISBLANK(fact_sales[delivery_days])
+			)
+		formatString: 0
+		lineageTag: b93784ef-e598-4a52-a89b-476a9b2f6a77
+
+	partition measure = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

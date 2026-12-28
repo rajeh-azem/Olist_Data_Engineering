@@ -1,0 +1,61 @@
+table dim_sellers
+	lineageTag: 7fdfa9af-1183-4642-9d8f-069c8e250560
+
+	column seller_id
+		dataType: string
+		lineageTag: 67f64b39-8d67-4928-bc38-c1b2fa8b659d
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: 67daa30e-7cd4-4ece-a091-c57913c43ba2
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 92f1074a-3334-4dc5-bdf6-54a8970620b2
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 48d4138a-4c88-43df-8137-44efec4ddd35
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: 11570b37-e874-4616-a8c8-9c57a1a4fa35
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 91134560-061c-471f-bfe6-28ffd3b532e4
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_sellers = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\msi\OneDrive\Desktop\Olist_Data_Engineering\Data\curated\dim_sellers.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

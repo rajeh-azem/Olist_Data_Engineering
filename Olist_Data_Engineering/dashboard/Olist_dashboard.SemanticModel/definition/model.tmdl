@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_customers","fact_sales","dim_sellers","dim_products","dim_date","measure"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_customers
+ref table fact_sales
+ref table DateTableTemplate_9687ac0c-58f9-4415-93b6-0fd73d8f122c
+ref table LocalDateTable_4f6ab126-4602-47a8-be68-67938875bb26
+ref table dim_sellers
+ref table dim_products
+ref table dim_date
+ref table measure
+ref table LocalDateTable_6efc26b7-43b3-4b27-a345-2b3bff1638ba
+ref table LocalDateTable_1d334a98-7dbc-4faf-aef2-8253dc2124cc
+ref table LocalDateTable_bedfe5cf-6196-4894-8433-27ea807b85cd
+
+ref cultureInfo en-US
+

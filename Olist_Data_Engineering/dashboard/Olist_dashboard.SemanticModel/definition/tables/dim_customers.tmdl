@@ -1,0 +1,85 @@
+table dim_customers
+	lineageTag: ad1cbbb6-db21-4211-9c64-05b8d1b13b74
+
+	column customer_id
+		dataType: string
+		lineageTag: 8841c501-3b83-490f-b56c-7d91a5fe7459
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: e29d4a8f-aca8-4e94-945d-db7ff14aa7d4
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: f24dc025-fc93-423b-a849-6c7891703fdc
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 3a3166ae-7b8b-4472-9dc9-f73f7fdb9646
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: e1eb170b-9331-4470-9b73-620ba3ba759d
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'new column'
+		dataType: string
+		lineageTag: 7679d06d-b447-4df8-a434-6b81248c97f7
+		summarizeBy: none
+		sourceColumn: new column
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'new column (#1)'
+		dataType: string
+		lineageTag: 5068a93d-0964-40d1-80ca-7a02093d653d
+		summarizeBy: none
+		sourceColumn: new column (#1)
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: ec2762cd-2e03-4c78-89f8-b2f0d636a76d
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 34181149-d10a-4af8-ab2f-b492a32a542e
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\msi\OneDrive\Desktop\Olist_Data_Engineering\Data\curated\dim_customers.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+relationship ce62ba70-3c0c-4782-9775-d60059bffe61
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sales.order_purchase_timestamp
+	toColumn: LocalDateTable_4f6ab126-4602-47a8-be68-67938875bb26.Date
+
+relationship AutoDetected_ab834f6f-4573-4e1b-af59-89f56340ddf9
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_b32f4e2f-3665-480d-a003-5814d0538edf
+	fromColumn: fact_sales.seller_id
+	toColumn: dim_sellers.seller_id
+
+relationship AutoDetected_c94748e0-863d-468e-aaea-ad95084c3a49
+	fromColumn: fact_sales.product_id
+	toColumn: dim_products.product_id
+
+relationship AutoDetected_197f6e1a-fd9b-46b8-bfbc-7890ba6db65f
+	fromColumn: fact_sales.date_key
+	toColumn: dim_date.date_key
+
+relationship 2460c9da-f55e-47fa-b343-b7edd77de751
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.Month
+	toColumn: LocalDateTable_6efc26b7-43b3-4b27-a345-2b3bff1638ba.Date
+
+relationship 76db38c1-d0d2-4809-859c-b979d4312083
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.Year
+	toColumn: LocalDateTable_1d334a98-7dbc-4faf-aef2-8253dc2124cc.Date
+
+relationship ec983531-02af-460f-8b79-1fbe01a889f2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.'Month Start'
+	toColumn: LocalDateTable_bedfe5cf-6196-4894-8433-27ea807b85cd.Date
+
